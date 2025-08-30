@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriChef - Profile</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <style>
+        :where([class^="ri-"])::before { content: "\f3c2"; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#10B981',
+                        secondary: '#F59E0B'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '4px',
+                        DEFAULT: '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        '2xl': '24px',
+                        '3xl': '32px',
+                        'full': '9999px',
+                        'button': '8px'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 w-full bg-white shadow-sm z-50">
+        <div class="px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <span class="font-['Pacifico'] text-xl text-primary">NutriChef</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="flex items-center bg-gray-100 rounded-full p-1">
+                    <button id="langEn" class="px-3 py-1 text-sm font-medium rounded-full transition-all cursor-pointer bg-primary text-white">EN</button>
+                    <button id="langAr" class="px-3 py-1 text-sm font-medium rounded-full transition-all cursor-pointer text-gray-600">AR</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-16 pb-20" id="main-content">
+        <div class="px-4 py-6">
+            <div class="flex flex-col items-center mb-6" id="profile-section">
+                <!-- Default Profile Section (will be replaced on login/signup) -->
+                <div class="w-24 h-24 rounded-full bg-cover bg-center mb-3" style="background-image: url('https://readdy.ai/api/search-image?query=professional%20headshot%20portrait%20of%20a%20young%20chef%20in%20white%20uniform%2C%20warm%20smile%2C%20natural%20lighting%2C%20studio%20photography&width=96&height=96&seq=1&orientation=squarish')"></div>
+                <h1 class="text-xl font-semibold text-gray-900">Sarah Anderson</h1>
+                <p class="text-sm text-gray-500">sarah.anderson@example.com</p>
+                <button class="mt-4 px-4 py-2 bg-primary text-white rounded-button text-sm font-medium">Edit Profile</button>
+            </div>
+
+            <!-- Stats and Preferences Section (Dynamically updated) -->
+            <div class="grid grid-cols-3 gap-4 mb-6" id="stats-section">
+                <!-- Dynamic stats content will be injected here -->
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-white rounded-xl p-4">
+                    <h2 class="text-lg font-semibold text-gray-900 mb-4">Account Settings</h2>
+                    <div class="space-y-4">
+                        <button class="w-full flex items-center justify-between py-2" onclick="goToPage('notifications')">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 flex items-center justify-center">
+                                    <i class="ri-notification-line text-gray-400"></i>
+                                </div>
+                                <span class="text-gray-700">Notifications</span>
+                            </div>
+                            <i class="ri-arrow-right-s-line text-gray-400"></i>
+                        </button>
+                        <button class="w-full flex items-center justify-between py-2" onclick="goToPage('privacy')">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 flex items-center justify-center">
+                                    <i class="ri-lock-line text-gray-400"></i>
+                                </div>
+                                <span class="text-gray-700">Privacy</span>
+                            </div>
+                            <i class="ri-arrow-right-s-line text-gray-400"></i>
+                        </button>
+                        <button class="w-full flex items-center justify-between py-2" onclick="goToPage('security')">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 flex items-center justify-center">
+                                    <i class="ri-shield-line text-gray-400"></i>
+                                </div>
+                                <span class="text-gray-700">Security</span>
+                            </div>
+                            <i class="ri-arrow-right-s-line text-gray-400"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 w-full bg-white border-t border-gray-200">
+        <div class="grid grid-cols-4 h-16">
+            <button class="flex flex-col items-center justify-center gap-1 cursor-pointer" onclick="goToPage('home')">
+                <div class="w-6 h-6 flex items-center justify-center">
+                    <i class="ri-home-line text-gray-400"></i>
+                </div>
+                <span class="text-xs text-gray-400">Home</span>
+            </button>
+            <button class="flex flex-col items-center justify-center gap-1 cursor-pointer" onclick="goToPage('recipes')">
+                <div class="w-6 h-6 flex items-center justify-center">
+                    <i class="ri-restaurant-line text-gray-400"></i>
+                </div>
+                <span class="text-xs text-gray-400">Recipes</span>
+            </button>
+            <button class="flex flex-col items-center justify-center gap-1 cursor-pointer" onclick="goToPage('saved')">
+                <div class="w-6 h-6 flex items-center justify-center">
+                    <i class="ri-heart-line text-gray-400"></i>
+                </div>
+                <span class="text-xs text-gray-400">Saved</span>
+            </button>
+            <button class="flex flex-col items-center justify-center gap-1 cursor-pointer" onclick="goToPage('profile')">
+                <div class="w-6 h-6 flex items-center justify-center">
+                    <i class="ri-user-fill text-primary"></i>
+                </div>
+                <span class="text-xs text-primary font-medium">Profile</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Language Toggle Script -->
+    <script id="languageToggle">
+        document.addEventListener('DOMContentLoaded', function() {
+            const langEn = document.getElementById('langEn');
+            const langAr = document.getElementById('langAr');
+            const htmlElement = document.documentElement;
+
+            langEn.addEventListener('click', () => {
+                htmlElement.setAttribute('dir', 'ltr');
+                htmlElement.setAttribute('lang', 'en');
+                langEn.classList.add('bg-primary', 'text-white');
+                langEn.classList.remove('text-gray-600');
+                langAr.classList.remove('bg-primary', 'text-white');
+                langAr.classList.add('text-gray-600');
+            });
+
+            langAr.addEventListener('click', () => {
+                htmlElement.setAttribute('dir', 'rtl');
+                htmlElement.setAttribute('lang', 'ar');
+                langAr.classList.add('bg-primary', 'text-white');
+                lang
